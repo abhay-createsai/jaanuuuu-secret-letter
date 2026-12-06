@@ -1,0 +1,155 @@
+﻿var $window = $(window), gardenCtx, gardenCanvas, $garden, garden;
+var messagesShown = false;
+
+$(function () {
+	var $loveHeart = $("#loveHeart");
+	offsetX = $loveHeart.width() / 2;
+	offsetY = $loveHeart.height() / 2 - 55;
+	$garden = $("#garden");
+	gardenCanvas = $garden[0];
+	gardenCanvas.width = $loveHeart.width();
+	gardenCanvas.height = $loveHeart.height();
+	gardenCtx = gardenCanvas.getContext("2d");
+	gardenCtx.globalCompositeOperation = "lighter";
+	garden = new Garden(gardenCtx, gardenCanvas);
+
+	scaleLoveHeart();
+	$(window).resize(scaleLoveHeart);
+
+	setInterval(function () {
+		if (garden && garden.blooms && garden.blooms.length > 0) {
+			garden.render();
+		}
+	}, Garden.options.growSpeed);
+});
+
+function scaleLoveHeart() {
+	var $stage = $("#heartStage");
+	var $loveHeart = $("#loveHeart");
+	if (!$stage.length || !$loveHeart.length) {
+		return;
+	}
+	var baseW = 670;
+	var baseH = 625;
+	var availableW = Math.min($window.width() - 24, baseW);
+	var scale = availableW < baseW ? Math.max(availableW / baseW, 0.42) : 1;
+
+	$loveHeart.css("transform", scale < 1 ? "scale(" + scale + ")" : "none");
+	$stage.css({
+		width: Math.round(baseW * scale) + "px",
+		height: Math.round(baseH * scale) + "px"
+	});
+}
+
+function getHeartPoint(angle) {
+	var t = angle / Math.PI;
+	var x = 19.5 * (16 * Math.pow(Math.sin(t), 3));
+	var y = -20 * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+	return new Array(offsetX + x, offsetY + y);
+}
+
+function startHeartAnimation() {
+	var interval = 50;
+	var angle = 10;
+	var heart = new Array();
+	var animationTimer = setInterval(function () {
+		var bloom = getHeartPoint(angle);
+		var draw = true;
+		for (var i = 0; i < heart.length; i++) {
+			var p = heart[i];
+			var distance = Math.sqrt(Math.pow(p[0] - bloom[0], 2) + Math.pow(p[1] - bloom[1], 2));
+			if (distance < Garden.options.bloomRadius.max * 1.3) {
+				draw = false;
+				break;
+			}
+		}
+		if (draw) {
+			heart.push(bloom);
+			garden.createRandomBloom(bloom[0], bloom[1]);
+		}
+		if (angle >= 30) {
+			clearInterval(animationTimer);
+			showMessages();
+		} else {
+			angle += 0.2;
+		}
+	}, interval);
+}
+
+(function ($) {
+	$.fn.typewriter = function () {
+		this.each(function () {
+			var $ele = $(this), str = $ele.html(), progress = 0;
+			$ele.html("");
+			var timer = setInterval(function () {
+				var current = str.substr(progress, 1);
+				if (current === "<") {
+					var closeIdx = str.indexOf(">", progress);
+					progress = closeIdx !== -1 ? closeIdx + 1 : progress + 1;
+				} else if (current === "&") {
+					var semiIdx = str.indexOf(";", progress);
+					progress = (semiIdx !== -1 && semiIdx - progress <= 10) ? semiIdx + 1 : progress + 1;
+				} else {
+					progress++;
+				}
+				if (progress >= str.length) {
+					$ele.html(str);
+					clearInterval(timer);
+				} else {
+					$ele.html(str.substring(0, progress) + (progress & 1 ? "_" : ""));
+				}
+			}, 88);
+		});
+		return this;
+	};
+})(jQuery);
+
+function padTwo(num) {
+	return num < 10 ? "0" + num : String(num);
+}
+
+function updateCountdown(targetMs) {
+	var diffSeconds = Math.floor((targetMs - Date.now()) / 1000);
+	if (diffSeconds < 0) {
+		diffSeconds = 0;
+	}
+
+	var days = Math.floor(diffSeconds / 86400);
+	var rem = diffSeconds % 86400;
+	var hours = Math.floor(rem / 3600);
+	rem = rem % 3600;
+	var minutes = Math.floor(rem / 60);
+	var seconds = rem % 60;
+
+	var result =
+		'<span class="clock-unit"><span class="digit">' + days + '</span><span class="clock-label">days</span></span>' +
+		'<span class="clock-unit"><span class="digit">' + padTwo(hours) + '</span><span class="clock-label">hours</span></span>' +
+		'<span class="clock-unit"><span class="digit">' + padTwo(minutes) + '</span><span class="clock-label">minutes</span></span>' +
+		'<span class="clock-unit"><span class="digit">' + padTwo(seconds) + '</span><span class="clock-label">seconds</span></span>';
+
+	$("#elapseClock").html(result);
+	return diffSeconds > 0;
+}
+
+function showMessages() {
+	if (messagesShown) {
+		return;
+	}
+	messagesShown = true;
+	adjustWordsPosition();
+	$("#messages").fadeIn(2800, function () {
+		showLoveU();
+	});
+}
+
+function adjustWordsPosition() {
+	$("#words").css({
+		position: "absolute",
+		top: "205px",
+		left: "135px"
+	});
+}
+
+function showLoveU() {
+	$("#loveu").fadeIn(2000);
+}
