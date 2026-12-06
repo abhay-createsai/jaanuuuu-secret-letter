@@ -2,6 +2,10 @@
 	box-sizing: border-box;
 }
 
+html {
+	scroll-behavior: smooth;
+}
+
 html, body {
 	margin: 0;
 	padding: 0;
@@ -9,6 +13,24 @@ html, body {
 	font-size: 13px;
 	overflow-x: clip;
 	color: #1f1b24;
+	-webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+	width: 8px;
+}
+
+::-webkit-scrollbar-track {
+	background: rgba(236, 245, 255, 0.7);
+}
+
+::-webkit-scrollbar-thumb {
+	background: rgba(217, 130, 165, 0.45);
+	border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: rgba(224, 36, 61, 0.65);
 }
 
 /* CineVerify Ambient Pink, Sky Blue & White Smoke Backdrop */
@@ -95,6 +117,21 @@ html, body {
 	z-index: 1;
 	width: 100%;
 	min-height: 100vh;
+}
+
+#mainDiv:not(.is-locked) {
+	animation: pageFadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pageFadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
 }
 
 #mainDiv.is-locked {
@@ -643,6 +680,8 @@ html, body {
 	gap: 20px;
 	width: max-content;
 	will-change: transform;
+	backface-visibility: hidden;
+	transform: translateZ(0);
 }
 
 .memory-track-left {
@@ -689,6 +728,7 @@ html, body {
 	box-shadow:
 		0 10px 24px -8px rgba(96, 68, 120, 0.16),
 		0 2px 8px rgba(244, 114, 182, 0.12);
+	backface-visibility: hidden;
 	transition: box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
@@ -707,7 +747,7 @@ html, body {
 	height: 208px;
 	overflow: hidden;
 	border-radius: 11px;
-	background: rgba(255, 255, 255, 0.5);
+	background: linear-gradient(135deg, rgba(252, 236, 246, 0.9), rgba(236, 245, 255, 0.9));
 }
 
 .memory-media {

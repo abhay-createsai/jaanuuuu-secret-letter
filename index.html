@@ -263,6 +263,9 @@ if (!document.createElement("canvas").getContext) {
 		}
 		lastViewportWidth = $window.width();
 		scaleLoveHeart();
+		if (typeof window.syncReelVideos === "function") {
+			window.syncReelVideos();
+		}
 
 		setTimeout(function () {
 			startHeartAnimation();

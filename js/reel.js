@@ -128,16 +128,17 @@
 
 		if (item.type === "video") {
 			var vid = document.createElement("video");
-			vid.src = item.src;
+			vid.defaultMuted = true;
 			vid.muted = true;
 			vid.autoplay = true;
 			vid.playsInline = true;
 			vid.setAttribute("muted", "");
 			vid.setAttribute("autoplay", "");
 			vid.setAttribute("playsinline", "");
-			vid.preload = isDuplicate ? "none" : "metadata";
+			vid.preload = isDuplicate ? "metadata" : "auto";
 			vid.className = "memory-media memory-clip-video";
 			ensureEndlessLoop(vid);
+			vid.src = item.src;
 			mediaWrap.appendChild(vid);
 
 			var badge = document.createElement("span");
@@ -300,11 +301,35 @@
 		if (!videos.length) {
 			return;
 		}
-		var MAX_ACTIVE_VIDEOS = 8;
+		var MAX_ACTIVE_VIDEOS = 12;
 
 		function isVideoVisible(vid, vw, vh) {
 			var rect = vid.getBoundingClientRect();
-			return rect.width > 0 && rect.right > -40 && rect.left < vw + 40 && rect.bottom > -80 && rect.top < vh + 80;
+			if (rect.width <= 0 || rect.bottom <= -40 || rect.top >= vh + 40) {
+				return false;
+			}
+			var river = vid.closest ? vid.closest(".memory-river") : null;
+			var leftBound = -30;
+			var rightBound = vw + 30;
+			if (river) {
+				var rRect = river.getBoundingClientRect();
+				leftBound = Math.max(leftBound, rRect.left - 30);
+				rightBound = Math.min(rightBound, rRect.right + 30);
+			}
+			return rect.right > leftBound && rect.left < rightBound;
+		}
+
+		function tryPlayVideo(v) {
+			v.muted = true;
+			if (v.ended) {
+				v.currentTime = 0;
+			}
+			if (v.paused) {
+				var p = v.play();
+				if (p && typeof p.catch === "function") {
+					p.catch(function () {});
+				}
+			}
 		}
 
 		function syncVisibleVideos() {
@@ -319,30 +344,35 @@
 					if (!v.paused) v.pause();
 				} else if (active < MAX_ACTIVE_VIDEOS) {
 					active++;
-					if (v.ended) {
-						v.currentTime = 0;
-					}
-					if (v.paused) {
-						var p = v.play();
-						if (p && typeof p.catch === "function") {
-							p.catch(function () {});
-						}
-					}
+					tryPlayVideo(v);
 				} else if (!v.paused) {
 					v.pause();
 				}
 			}
 		}
 
+		for (var k = 0; k < videos.length; k++) {
+			(function (vid) {
+				vid.addEventListener("loadeddata", function () {
+					var vw = window.innerWidth || document.documentElement.clientWidth;
+					var vh = window.innerHeight || document.documentElement.clientHeight;
+					if (isVideoVisible(vid, vw, vh)) {
+						tryPlayVideo(vid);
+					}
+				});
+			})(videos[k]);
+		}
+
 		if (typeof IntersectionObserver === "function") {
-			var observer = new IntersectionObserver(syncVisibleVideos, { threshold: 0.1 });
+			var observer = new IntersectionObserver(syncVisibleVideos, { threshold: 0.05 });
 			for (var i = 0; i < videos.length; i++) {
 				observer.observe(videos[i]);
 			}
 		}
 
+		window.syncReelVideos = syncVisibleVideos;
 		syncVisibleVideos();
-		setInterval(syncVisibleVideos, 650);
+		setInterval(syncVisibleVideos, 500);
 	}
 
 	function initMovieReel() {
