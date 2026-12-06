@@ -201,11 +201,25 @@ function validatePassword(passInput) {
 	return String(passInput || "").replace(/^\s+|\s+$/g, "") === "279225";
 }
 
+var CREATIVE_HINTS = [
+	"Not quite, my jaan \u2665 Two dates hold my whole heart: start with the day & month our story began (anniversary), then stitch your birthday right behind it \u2014 written as d-m-m-d with no dashes.",
+	"Close, sweetheart \u2665 Picture a tiny 6-digit timeline: first the day & month we became 'us', followed immediately by the month & day the world got its prettiest girl. (No extra zeroes in the middle!)",
+	"Almost! Think of it like a love equation: [Our Anniversary] + [Your Birthday] = the key to my letter. Follow d-m-m-d (single-digit months stay single!).",
+	"Wait, rewind the calendar \u2665 What day and month did our forever start? Put that first, then celebrate the month and day you were born right after it!",
+	"Ooh, getting warmer! \u2665 My favourite chapter began on our anniversary, and my favourite person was born on your birthday \u2014 write both dates side-by-side in d-m-m-d order.",
+	"Think of two days I'll never forget: the day you became mine, and the day heaven sent you here \u2665 Join them into one 6-digit secret (d-m-m-d, no dashes or extra zeroes).",
+	"Little clue from Abhay \u2665 If you took our anniversary date (day then month) and kissed it right next to your birthday (month then day), you'd unlock this whole page!",
+	"You know these dates by heart, baby \u2665 Start with the two digits of our anniversary day + its month, then your birth month + the two digits of your birthday!",
+	"Almost my heart's key! \u2665 First half = the day & month we started writing 'us'. Second half = the month & day my favourite smile was born. Together: d-m-m-d.",
+	"Last tease before I give in, Jannu! \u2665 Put our anniversary (day, month) right beside your birthday (month, day) as 6 straight digits \u2014 one more wrong guess and I'll just tell you \u2665"
+];
+
 function buildCreativeFailureMessage(attempts) {
 	if (attempts > 10) {
 		return "Okay baby, I can't watch you keep guessing anymore \u2665 Here is the password: 279225 (our anniversary 27/9 + your birthday 2/25)!";
 	}
-	return "Not quite, my jaan \u2665 Think of two moments etched in my heart: start with our anniversary date, then follow it right up with your birthday \u2014 the day the world got its prettiest gift. Put them together as d-m-m-d (no dashes). (Attempt " + attempts + " of 10)";
+	var hint = CREATIVE_HINTS[(attempts - 1) % CREATIVE_HINTS.length];
+	return hint + " (Attempt " + attempts + " of 10)";
 }
 
 function initLockGate(onUnlock) {
