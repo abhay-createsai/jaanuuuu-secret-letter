@@ -695,16 +695,43 @@ html, body {
 
 @media (max-width: 640px) {
 	.reel-title {
-		font-size: 22px;
+		font-size: 21px;
+	}
+
+	.reel-stage {
+		gap: 14px;
+		padding: 8px 0;
+	}
+
+	.memory-river {
+		padding: 12px 0;
+	}
+
+	.memory-track {
+		gap: 14px;
 	}
 
 	.memory-glass {
-		width: 164px;
-		padding: 8px 8px 6px;
+		width: 122px;
+		padding: 6px 6px 5px;
+		border-radius: 13px;
 	}
 
 	.memory-media-wrap {
-		height: 200px;
+		height: 150px;
+		border-radius: 9px;
+	}
+
+	.memory-caption {
+		padding: 5px 3px 1px;
+		font-size: 10px;
+	}
+
+	.ambient-memory-card {
+		width: 88px;
+		height: 110px;
+		padding: 4px;
+		border-radius: 11px;
 	}
 
 	.lightbox-media {
