@@ -1,5 +1,6 @@
 ﻿var $window = $(window), gardenCtx, gardenCanvas, $garden, garden;
 var messagesShown = false;
+var lastViewportWidth = $window.width();
 
 $(function () {
 	var $loveHeart = $("#loveHeart");
@@ -14,7 +15,13 @@ $(function () {
 	garden = new Garden(gardenCtx, gardenCanvas);
 
 	scaleLoveHeart();
-	$(window).resize(scaleLoveHeart);
+	$(window).resize(function () {
+		var curW = $window.width();
+		if (curW !== lastViewportWidth) {
+			lastViewportWidth = curW;
+			scaleLoveHeart();
+		}
+	});
 
 	setInterval(function () {
 		if (garden && garden.blooms && garden.blooms.length > 0) {
@@ -80,6 +87,11 @@ function startHeartAnimation() {
 	$.fn.typewriter = function () {
 		this.each(function () {
 			var $ele = $(this), str = $ele.html(), progress = 0;
+			// Lock full letter height upfront so the floral heart never jumps down on mobile while typing
+			var fullHeight = $ele.height();
+			if (fullHeight > 0) {
+				$ele.css("min-height", fullHeight + "px");
+			}
 			$ele.html("");
 			var timer = setInterval(function () {
 				var current = str.substr(progress, 1);

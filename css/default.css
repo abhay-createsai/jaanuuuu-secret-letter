@@ -106,6 +106,7 @@ html, body {
 	align-items: flex-start;
 	justify-content: center;
 	gap: 28px;
+	overflow-anchor: none;
 }
 
 #leftColumn {
@@ -119,6 +120,7 @@ html, body {
 	box-shadow:
 		0 14px 38px -10px rgba(90, 60, 105, 0.12),
 		0 2px 10px rgba(244, 114, 182, 0.08);
+	overflow-anchor: none;
 }
 
 #rightColumn {
@@ -128,6 +130,7 @@ html, body {
 	flex-direction: column;
 	align-items: center;
 	gap: 28px;
+	overflow-anchor: none;
 }
 
 /* Full-Page Floating Ambient Memories in Smoke */
@@ -225,6 +228,7 @@ html, body {
 	height: 625px;
 	position: relative;
 	overflow: visible;
+	overflow-anchor: none;
 }
 
 #loveHeart {
@@ -232,6 +236,7 @@ html, body {
 	width: 670px;
 	height: 625px;
 	transform-origin: top left;
+	overflow-anchor: none;
 }
 
 #garden {
@@ -309,9 +314,9 @@ html, body {
 
 #loveu {
 	padding: 4px;
-	font-size: 18px;
-	margin-top: 22px;
-	margin-right: 0;
+	font-size: 16.5px;
+	max-width: 340px;
+	margin: 20px auto 0;
 	text-align: center;
 	display: none;
 	color: #5a3e46;
