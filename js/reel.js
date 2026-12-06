@@ -1,67 +1,81 @@
 (function () {
 	var BASE = "babyyy/";
 
-	// All 48 photos and 7 videos from babyyy/, interleaved across two flowing glass memory rivers
-	var trackOneItems = [
-		{ src: BASE + "IMG-20261024-WA0041.jpg", type: "image" },
-		{ src: BASE + "IMG-20261025-WA0013.jpg", type: "image" },
-		{ src: BASE + "IMG-20261026-WA0003.jpg", type: "image" },
-		{ src: BASE + "VID-20261026-WA0037.mp4", type: "video" },
-		{ src: BASE + "IMG-20261026-WA0004.jpg", type: "image" },
-		{ src: BASE + "IMG-20261027-WA0031.jpg", type: "image" },
-		{ src: BASE + "IMG-20261027-WA0032.jpg", type: "image" },
-		{ src: BASE + "IMG-20261027-WA0033.jpg", type: "image" },
-		{ src: BASE + "Screenshot_2026-11-05-23-22-39-58_a63b0f8076346d26cbdc1b971a1da2a7.jpg", type: "image" },
-		{ src: BASE + "IMG-20261028-WA0001.jpg", type: "image" },
-		{ src: BASE + "VID-20261108-WA0041.mp4", type: "video" },
-		{ src: BASE + "IMG-20261028-WA0002.jpg", type: "image" },
-		{ src: BASE + "IMG-20261028-WA0003.jpg", type: "image" },
-		{ src: BASE + "IMG-20261028-WA0034.jpg", type: "image" },
-		{ src: BASE + "IMG-20261029-WA0000.jpg", type: "image" },
-		{ src: BASE + "Screenshot_2026-11-05-23-23-47-32_a63b0f8076346d26cbdc1b971a1da2a7.jpg", type: "image" },
-		{ src: BASE + "IMG-20261103-WA0096.jpg", type: "image" },
-		{ src: BASE + "VID-20261110-WA0006.mp4", type: "video" },
-		{ src: BASE + "IMG-20261103-WA0097.jpg", type: "image" },
-		{ src: BASE + "IMG-20261108-WA0040.jpg", type: "image" },
-		{ src: BASE + "IMG-20261108-WA0055.jpg", type: "image" },
-		{ src: BASE + "IMG-20261108-WA0061.jpg", type: "image" },
-		{ src: BASE + "Screenshot_2026-11-06-00-40-15-69_6012fa4d4ddec268fc5c7112cbb265e7.jpg", type: "image" },
-		{ src: BASE + "IMG-20261108-WA0068.jpg", type: "image" },
-		{ src: BASE + "VID-20261123-WA0012.mp4", type: "video" },
-		{ src: BASE + "IMG-20261108-WA0069.jpg", type: "image" },
-		{ src: BASE + "IMG-20261110-WA0001.jpg", type: "image" },
-		{ src: BASE + "Screenshot_2026-11-12-22-22-59-36_6012fa4d4ddec268fc5c7112cbb265e7.jpg", type: "image" }
+	var photoFiles = [
+		"IMG-20261024-WA0041.jpg",
+		"IMG-20261025-WA0013.jpg",
+		"IMG-20261026-WA0003.jpg",
+		"IMG-20261026-WA0004.jpg",
+		"IMG-20261027-WA0031.jpg",
+		"IMG-20261027-WA0032.jpg",
+		"IMG-20261027-WA0033.jpg",
+		"Screenshot_2026-11-05-23-22-39-58_a63b0f8076346d26cbdc1b971a1da2a7.jpg",
+		"IMG-20261028-WA0001.jpg",
+		"IMG-20261028-WA0002.jpg",
+		"IMG-20261028-WA0003.jpg",
+		"IMG-20261028-WA0034.jpg",
+		"IMG-20261029-WA0000.jpg",
+		"Screenshot_2026-11-05-23-23-47-32_a63b0f8076346d26cbdc1b971a1da2a7.jpg",
+		"IMG-20261103-WA0096.jpg",
+		"IMG-20261103-WA0097.jpg",
+		"IMG-20261108-WA0040.jpg",
+		"IMG-20261108-WA0055.jpg",
+		"IMG-20261108-WA0061.jpg",
+		"Screenshot_2026-11-06-00-40-15-69_6012fa4d4ddec268fc5c7112cbb265e7.jpg",
+		"IMG-20261108-WA0068.jpg",
+		"IMG-20261108-WA0069.jpg",
+		"IMG-20261110-WA0001.jpg",
+		"Screenshot_2026-11-12-22-22-59-36_6012fa4d4ddec268fc5c7112cbb265e7.jpg",
+		"IMG-20261110-WA0002.jpg",
+		"IMG-20261110-WA0003.jpg",
+		"Screenshot_2026-11-14-22-10-52-46_6012fa4d4ddec268fc5c7112cbb265e7.jpg",
+		"IMG-20261110-WA0004.jpg",
+		"IMG-20261110-WA0005.jpg",
+		"IMG_20261117_084922.jpg",
+		"IMG_20261117_084937.jpg",
+		"Screenshot_2026-11-16-11-32-35-73_6012fa4d4ddec268fc5c7112cbb265e7.jpg",
+		"IMG-20261123-WA0010.jpg",
+		"IMG-20261123-WA0011.jpg",
+		"IMG-20261123-WA0013.jpg",
+		"IMG-20261124-WA0001.jpg",
+		"Screenshot_2026-11-25-01-49-35-87_6012fa4d4ddec268fc5c7112cbb265e7.jpg",
+		"IMG-20261124-WA0002.jpg",
+		"IMG-20261124-WA0003.jpg",
+		"Screenshot_2026-11-25-01-53-48-95_6012fa4d4ddec268fc5c7112cbb265e7.jpg",
+		"IMG-20261127-WA0310.jpg",
+		"IMG-20261201-WA0009.jpg",
+		"Screenshot_2026-11-25-01-53-52-19_6012fa4d4ddec268fc5c7112cbb265e7.jpg",
+		"IMG-20261202-WA0010.jpg",
+		"IMG-20261202-WA0011.jpg",
+		"Screenshot_2026-12-06-00-45-13-06_6012fa4d4ddec268fc5c7112cbb265e7.jpg",
+		"Screenshot_2026-12-06-00-45-15-81_6012fa4d4ddec268fc5c7112cbb265e7.jpg",
+		"Snapchat-1945949182.jpg"
 	];
 
-	var trackTwoItems = [
-		{ src: BASE + "IMG-20261110-WA0002.jpg", type: "image" },
-		{ src: BASE + "IMG-20261110-WA0003.jpg", type: "image" },
-		{ src: BASE + "Screenshot_2026-11-14-22-10-52-46_6012fa4d4ddec268fc5c7112cbb265e7.jpg", type: "image" },
-		{ src: BASE + "VID-20261125-WA0015.mp4", type: "video" },
-		{ src: BASE + "IMG-20261110-WA0004.jpg", type: "image" },
-		{ src: BASE + "IMG-20261110-WA0005.jpg", type: "image" },
-		{ src: BASE + "IMG_20261117_084922.jpg", type: "image" },
-		{ src: BASE + "IMG_20261117_084937.jpg", type: "image" },
-		{ src: BASE + "Screenshot_2026-11-16-11-32-35-73_6012fa4d4ddec268fc5c7112cbb265e7.jpg", type: "image" },
-		{ src: BASE + "IMG-20261123-WA0010.jpg", type: "image" },
-		{ src: BASE + "IMG-20261123-WA0011.jpg", type: "image" },
-		{ src: BASE + "VID-20261127-WA0309.mp4", type: "video" },
-		{ src: BASE + "IMG-20261123-WA0013.jpg", type: "image" },
-		{ src: BASE + "IMG-20261124-WA0001.jpg", type: "image" },
-		{ src: BASE + "Screenshot_2026-11-25-01-49-35-87_6012fa4d4ddec268fc5c7112cbb265e7.jpg", type: "image" },
-		{ src: BASE + "IMG-20261124-WA0002.jpg", type: "image" },
-		{ src: BASE + "IMG-20261124-WA0003.jpg", type: "image" },
-		{ src: BASE + "Screenshot_2026-11-25-01-53-48-95_6012fa4d4ddec268fc5c7112cbb265e7.jpg", type: "image" },
-		{ src: BASE + "IMG-20261127-WA0310.jpg", type: "image" },
-		{ src: BASE + "VID-20261202-WA0004.mp4", type: "video" },
-		{ src: BASE + "IMG-20261201-WA0009.jpg", type: "image" },
-		{ src: BASE + "Screenshot_2026-11-25-01-53-52-19_6012fa4d4ddec268fc5c7112cbb265e7.jpg", type: "image" },
-		{ src: BASE + "IMG-20261202-WA0010.jpg", type: "image" },
-		{ src: BASE + "IMG-20261202-WA0011.jpg", type: "image" },
-		{ src: BASE + "Screenshot_2026-12-06-00-45-13-06_6012fa4d4ddec268fc5c7112cbb265e7.jpg", type: "image" },
-		{ src: BASE + "Screenshot_2026-12-06-00-45-15-81_6012fa4d4ddec268fc5c7112cbb265e7.jpg", type: "image" },
-		{ src: BASE + "Snapchat-1945949182.jpg", type: "image" }
+	var videoFiles = [
+		"VID-20261026-WA0037.mp4",
+		"VID-20261108-WA0041.mp4",
+		"VID-20261110-WA0006.mp4",
+		"VID-20261123-WA0012.mp4",
+		"VID-20261125-WA0015.mp4",
+		"VID-20261127-WA0309.mp4",
+		"VID-20261202-WA0004.mp4"
 	];
+
+	// Interleave video clips more frequently than photos (video, photo, video...) across both tracks
+	function buildVideoHeavyTrack(photos, videoOffset) {
+		var result = [];
+		var vIdx = videoOffset;
+		result.push({ src: BASE + videoFiles[vIdx++ % videoFiles.length], type: "video" });
+		for (var i = 0; i < photos.length; i++) {
+			result.push({ src: BASE + photos[i], type: "image" });
+			result.push({ src: BASE + videoFiles[vIdx++ % videoFiles.length], type: "video" });
+		}
+		return result;
+	}
+
+	var trackOneItems = buildVideoHeavyTrack(photoFiles.slice(0, 24), 0);
+	var trackTwoItems = buildVideoHeavyTrack(photoFiles.slice(24), 3);
 
 	var allItems = trackOneItems.concat(trackTwoItems);
 	var activeIndex = 0;
@@ -271,27 +285,45 @@
 			return;
 		}
 		var videos = document.querySelectorAll(".memory-clip-video");
-		var activeCount = 0;
-		var MAX_ACTIVE_VIDEOS = 2;
+		var visibleSet = [];
+		var MAX_ACTIVE_VIDEOS = 4;
+
+		function syncVisibleVideos() {
+			var active = 0;
+			var i;
+			for (i = 0; i < videos.length; i++) {
+				var v = videos[i];
+				if (visibleSet.indexOf(v) === -1) {
+					if (!v.paused) v.pause();
+				} else if (!v.paused) {
+					active++;
+				}
+			}
+			for (i = 0; i < visibleSet.length && active < MAX_ACTIVE_VIDEOS; i++) {
+				var vv = visibleSet[i];
+				if (vv.paused) {
+					active++;
+					var p = vv.play();
+					if (p && typeof p.catch === "function") {
+						p.catch(function () {});
+					}
+				}
+			}
+		}
 
 		var observer = new IntersectionObserver(function (entries) {
 			for (var i = 0; i < entries.length; i++) {
 				var entry = entries[i];
 				var vid = entry.target;
+				var idx = visibleSet.indexOf(vid);
 				if (entry.isIntersecting) {
-					if (vid.paused && activeCount < MAX_ACTIVE_VIDEOS) {
-						activeCount++;
-						var p = vid.play();
-						if (p && typeof p.catch === "function") {
-							p.catch(function () {});
-						}
-					}
-				} else if (!vid.paused) {
-					vid.pause();
-					activeCount = Math.max(0, activeCount - 1);
+					if (idx === -1) visibleSet.push(vid);
+				} else {
+					if (idx !== -1) visibleSet.splice(idx, 1);
 				}
 			}
-		}, { threshold: 0.25 });
+			syncVisibleVideos();
+		}, { threshold: 0.2 });
 
 		for (var i = 0; i < videos.length; i++) {
 			observer.observe(videos[i]);
