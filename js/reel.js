@@ -91,6 +91,18 @@
 		return BASE + "thumbs/" + src.slice(BASE.length);
 	}
 
+	function ensureEndlessLoop(vid) {
+		vid.loop = true;
+		vid.setAttribute("loop", "");
+		vid.addEventListener("ended", function () {
+			vid.currentTime = 0;
+			var p = vid.play();
+			if (p && typeof p.catch === "function") {
+				p.catch(function () {});
+			}
+		});
+	}
+
 	function createCardEl(item, globalIndex, isDuplicate) {
 		var slot = document.createElement("div");
 		slot.className = "memory-float-slot";
@@ -118,13 +130,14 @@
 			var vid = document.createElement("video");
 			vid.src = item.src;
 			vid.muted = true;
-			vid.loop = true;
+			vid.autoplay = true;
 			vid.playsInline = true;
 			vid.setAttribute("muted", "");
-			vid.setAttribute("loop", "");
+			vid.setAttribute("autoplay", "");
 			vid.setAttribute("playsinline", "");
 			vid.preload = isDuplicate ? "none" : "metadata";
 			vid.className = "memory-media memory-clip-video";
+			ensureEndlessLoop(vid);
 			mediaWrap.appendChild(vid);
 
 			var badge = document.createElement("span");
@@ -197,7 +210,9 @@
 			vid.controls = true;
 			vid.autoplay = true;
 			vid.playsInline = true;
+			vid.setAttribute("playsinline", "");
 			vid.className = "lightbox-media";
+			ensureEndlessLoop(vid);
 			stage.appendChild(vid);
 		} else {
 			var img = document.createElement("img");
@@ -281,53 +296,53 @@
 	}
 
 	function setupLazyVideoPlayback() {
-		if (typeof IntersectionObserver !== "function") {
+		var videos = document.querySelectorAll(".memory-clip-video");
+		if (!videos.length) {
 			return;
 		}
-		var videos = document.querySelectorAll(".memory-clip-video");
-		var visibleSet = [];
-		var MAX_ACTIVE_VIDEOS = 4;
+		var MAX_ACTIVE_VIDEOS = 8;
+
+		function isVideoVisible(vid, vw, vh) {
+			var rect = vid.getBoundingClientRect();
+			return rect.width > 0 && rect.right > -40 && rect.left < vw + 40 && rect.bottom > -80 && rect.top < vh + 80;
+		}
 
 		function syncVisibleVideos() {
+			var vw = window.innerWidth || document.documentElement.clientWidth;
+			var vh = window.innerHeight || document.documentElement.clientHeight;
 			var active = 0;
-			var i;
-			for (i = 0; i < videos.length; i++) {
+
+			for (var i = 0; i < videos.length; i++) {
 				var v = videos[i];
-				if (visibleSet.indexOf(v) === -1) {
+				var visible = isVideoVisible(v, vw, vh);
+				if (!visible) {
 					if (!v.paused) v.pause();
-				} else if (!v.paused) {
+				} else if (active < MAX_ACTIVE_VIDEOS) {
 					active++;
-				}
-			}
-			for (i = 0; i < visibleSet.length && active < MAX_ACTIVE_VIDEOS; i++) {
-				var vv = visibleSet[i];
-				if (vv.paused) {
-					active++;
-					var p = vv.play();
-					if (p && typeof p.catch === "function") {
-						p.catch(function () {});
+					if (v.ended) {
+						v.currentTime = 0;
 					}
+					if (v.paused) {
+						var p = v.play();
+						if (p && typeof p.catch === "function") {
+							p.catch(function () {});
+						}
+					}
+				} else if (!v.paused) {
+					v.pause();
 				}
 			}
 		}
 
-		var observer = new IntersectionObserver(function (entries) {
-			for (var i = 0; i < entries.length; i++) {
-				var entry = entries[i];
-				var vid = entry.target;
-				var idx = visibleSet.indexOf(vid);
-				if (entry.isIntersecting) {
-					if (idx === -1) visibleSet.push(vid);
-				} else {
-					if (idx !== -1) visibleSet.splice(idx, 1);
-				}
+		if (typeof IntersectionObserver === "function") {
+			var observer = new IntersectionObserver(syncVisibleVideos, { threshold: 0.1 });
+			for (var i = 0; i < videos.length; i++) {
+				observer.observe(videos[i]);
 			}
-			syncVisibleVideos();
-		}, { threshold: 0.2 });
-
-		for (var i = 0; i < videos.length; i++) {
-			observer.observe(videos[i]);
 		}
+
+		syncVisibleVideos();
+		setInterval(syncVisibleVideos, 650);
 	}
 
 	function initMovieReel() {
