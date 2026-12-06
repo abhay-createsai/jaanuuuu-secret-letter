@@ -23,7 +23,44 @@
 	<div id="ambientMemoryBg" class="ambient-memory-bg"></div>
 </div>
 
-<div id="mainDiv" class="dot-canvas">
+<div id="lockGate" class="lock-gate dot-canvas" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+	<div class="lock-card">
+		<div class="lock-code-comment">
+			/*<br />
+			&nbsp;* LOCKED FOR MY FAVOURITE PERSON<br />
+			&nbsp;*/
+		</div>
+		<div class="lock-heart" aria-hidden="true">
+			<svg viewBox="0 0 24 24">
+				<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+			</svg>
+		</div>
+		<h1 id="lockTitle" class="lock-title">Only for you, my love &#9829;</h1>
+		<p class="lock-subtitle">Enter your name and our secret code to open your letter from Abhay.</p>
+
+		<form id="lockForm" class="lock-form" novalidate>
+			<div class="lock-field">
+				<label for="authName">Name</label>
+				<input type="text" id="authName" name="authName" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Your special name..." required />
+			</div>
+
+			<div class="lock-field">
+				<label for="authPassword">Password</label>
+				<div class="password-wrap">
+					<input type="password" id="authPassword" name="authPassword" inputmode="numeric" autocomplete="off" placeholder="Secret code..." required />
+					<button type="button" id="togglePassword" class="toggle-password" aria-label="Show password">Show</button>
+				</div>
+				<div class="lock-hint">// Hint: d-m-m-d</div>
+			</div>
+
+			<div id="authError" class="lock-error" role="alert" aria-live="polite"></div>
+
+			<button type="submit" id="unlockBtn" class="lock-btn">Open My Letter &#9829;</button>
+		</form>
+	</div>
+</div>
+
+<div id="mainDiv" class="dot-canvas is-locked">
 	<div id="content">
 		<div id="leftColumn">
 			<div id="code">
@@ -216,24 +253,39 @@ if (!document.createElement("canvas").getContext) {
 	document.body.appendChild(msg);
 	$("#code").css("display", "none");
 } else {
-	setTimeout(function () {
-		startHeartAnimation();
-	}, 600);
+	var experienceStarted = false;
+	function startLoveExperience() {
+		if (experienceStarted) {
+			return;
+		}
+		experienceStarted = true;
+		$("#mainDiv").removeClass("is-locked");
+		lastViewportWidth = $window.width();
+		scaleLoveHeart();
 
-	// Fade in the names & live countdown gently while the floral heart blooms
-	setTimeout(function () {
-		showMessages();
-	}, 1800);
+		setTimeout(function () {
+			startHeartAnimation();
+		}, 600);
 
-	if (updateCountdown(targetMeetTime)) {
-		var countdownTimer = setInterval(function () {
-			if (!updateCountdown(targetMeetTime)) {
-				clearInterval(countdownTimer);
-			}
-		}, 1000);
+		// Fade in the names & live countdown gently while the floral heart blooms
+		setTimeout(function () {
+			showMessages();
+		}, 1800);
+
+		if (updateCountdown(targetMeetTime)) {
+			var countdownTimer = setInterval(function () {
+				if (!updateCountdown(targetMeetTime)) {
+					clearInterval(countdownTimer);
+				}
+			}, 1000);
+		}
+
+		$("#code").typewriter();
 	}
 
-	$("#code").typewriter();
+	$(function () {
+		initLockGate(startLoveExperience);
+	});
 }
 </script>
 </body>

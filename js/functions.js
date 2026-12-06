@@ -194,3 +194,82 @@ function adjustWordsPosition() {
 function showLoveU() {
 	$("#loveu").fadeIn(2000);
 }
+
+function validateCredentials(nameInput, passInput) {
+	var cleanName = $.trim(nameInput || "").toLowerCase();
+	var cleanPass = $.trim(passInput || "");
+	return {
+		nameOk: cleanName === "jaanuuuu",
+		passOk: cleanPass === "279225"
+	};
+}
+
+function buildCreativeFailureMessage(result, attempts) {
+	if (attempts > 10) {
+		return "Okay baby, I can't watch you keep guessing anymore \u2665 Here is your secret key \u2014 Name: jaanuuuu | Password: 279225 (our anniversary 27/9 + your birthday 2/25)!";
+	}
+	var suffix = " (Attempt " + attempts + " of 10)";
+	if (result.nameOk && !result.passOk) {
+		return "Almost there, jaanuuuu \u2665 Think of two moments etched in my heart: start with our anniversary date, then follow it right up with your birthday \u2014 the day the world got its prettiest gift. Put them together as d-m-m-d (no dashes)." + suffix;
+	}
+	if (!result.nameOk && result.passOk) {
+		return "Ooh, you nailed the secret code! \u2665 For Name, type the playful, stretched-out way I call you: jaanuuuu" + suffix;
+	}
+	return "Not quite, my love \u2665 Think of two moments etched in my heart: start with our anniversary date, then follow it right up with your birthday \u2014 the day the world got a little brighter. Put them together as d-m-m-d (no dashes), and type your special nickname (jaanuuuu) in Name!" + suffix;
+}
+
+function initLockGate(onUnlock) {
+	var $gate = $("#lockGate");
+	var $card = $gate.find(".lock-card");
+	var $form = $("#lockForm");
+	var $name = $("#authName");
+	var $pass = $("#authPassword");
+	var $toggle = $("#togglePassword");
+	var $error = $("#authError");
+	var failedAttempts = 0;
+
+	if (!$gate.length) {
+		if (typeof onUnlock === "function") {
+			onUnlock();
+		}
+		return;
+	}
+
+	$toggle.on("click", function () {
+		var isHidden = $pass.attr("type") === "password";
+		$pass.attr("type", isHidden ? "text" : "password");
+		$toggle.text(isHidden ? "Hide" : "Show");
+		$toggle.attr("aria-label", isHidden ? "Hide password" : "Show password");
+	});
+
+	$form.on("submit", function (e) {
+		e.preventDefault();
+		var result = validateCredentials($name.val(), $pass.val());
+
+		if (result.nameOk && result.passOk) {
+			$error.removeClass("is-visible").text("");
+			$gate.addClass("is-unlocking");
+			setTimeout(function () {
+				$gate.hide();
+				if (typeof onUnlock === "function") {
+					onUnlock();
+				}
+			}, 450);
+			return;
+		}
+
+		failedAttempts++;
+		$error.text(buildCreativeFailureMessage(result, failedAttempts)).addClass("is-visible");
+		$card.removeClass("is-shaking");
+		if ($card[0]) {
+			void $card[0].offsetWidth;
+		}
+		$card.addClass("is-shaking");
+
+		if (!result.nameOk) {
+			$name.focus();
+		} else {
+			$pass.focus();
+		}
+	});
+}

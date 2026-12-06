@@ -97,6 +97,210 @@ html, body {
 	min-height: 100vh;
 }
 
+#mainDiv.is-locked {
+	display: none;
+}
+
+/* Romantic Lock Gate over CineVerify Smoke Backdrop */
+.lock-gate {
+	position: fixed;
+	inset: 0;
+	z-index: 2000;
+	background: transparent;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	overflow-y: auto;
+	transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.lock-gate.is-unlocking {
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+.lock-card {
+	width: 100%;
+	max-width: 420px;
+	background: linear-gradient(155deg, rgba(255, 255, 255, 0.92), rgba(255, 246, 252, 0.88));
+	border: 1px solid rgba(255, 255, 255, 0.96);
+	border-radius: 20px;
+	padding: 28px 26px 26px;
+	box-shadow:
+		0 18px 46px rgba(90, 40, 52, 0.14),
+		0 2px 12px rgba(244, 114, 182, 0.12);
+	text-align: center;
+}
+
+.lock-card.is-shaking {
+	animation: cardShake 0.42s ease;
+}
+
+.lock-code-comment {
+	text-align: left;
+	font-family: "Consolas", "Monaco", "Courier New", monospace;
+	font-size: 12px;
+	line-height: 1.5;
+	color: #2f7053;
+	margin-bottom: 14px;
+}
+
+.lock-heart {
+	width: 38px;
+	height: 38px;
+	margin: 0 auto 10px;
+}
+
+.lock-heart svg {
+	width: 100%;
+	height: 100%;
+	fill: #e0243d;
+	animation: gentleBeat 2.2s ease-in-out infinite;
+}
+
+.lock-title {
+	margin: 0 0 6px;
+	font-family: "Georgia", "Times New Roman", serif;
+	font-size: 22px;
+	color: #4f3139;
+}
+
+.lock-subtitle {
+	margin: 0 0 20px;
+	font-family: "Consolas", "Monaco", "Courier New", monospace;
+	font-size: 12.5px;
+	line-height: 1.5;
+	color: #6b5359;
+}
+
+.lock-form {
+	text-align: left;
+}
+
+.lock-field {
+	margin-bottom: 15px;
+}
+
+.lock-field label {
+	display: block;
+	margin-bottom: 6px;
+	font-family: "Consolas", "Monaco", "Courier New", monospace;
+	font-size: 12.5px;
+	font-weight: bold;
+	color: #5a3e46;
+}
+
+.lock-field input {
+	width: 100%;
+	padding: 10px 12px;
+	font-family: "Consolas", "Monaco", "Courier New", monospace;
+	font-size: 14px;
+	color: #333;
+	background: #fff;
+	border: 1px solid #e4c4cc;
+	border-radius: 10px;
+	outline: none;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lock-field input:focus {
+	border-color: #d95d76;
+	box-shadow: 0 0 0 3px rgba(224, 36, 61, 0.12);
+}
+
+.password-wrap {
+	position: relative;
+	display: flex;
+	align-items: center;
+}
+
+.password-wrap input {
+	padding-right: 60px;
+}
+
+.toggle-password {
+	position: absolute;
+	right: 8px;
+	background: transparent;
+	border: none;
+	font-family: "Consolas", "Monaco", "Courier New", monospace;
+	font-size: 12px;
+	color: #8a646e;
+	cursor: pointer;
+	padding: 4px 8px;
+	border-radius: 6px;
+}
+
+.toggle-password:hover {
+	color: #b81d38;
+	background: rgba(224, 36, 61, 0.08);
+}
+
+.lock-hint {
+	margin-top: 6px;
+	font-family: "Consolas", "Monaco", "Courier New", monospace;
+	font-size: 12px;
+	color: #2f7053;
+}
+
+.lock-error {
+	display: none;
+	margin: 12px 0 14px;
+	padding: 11px 13px;
+	background: #fff2f4;
+	border: 1px solid #f2bcc6;
+	border-radius: 10px;
+	font-family: "Consolas", "Monaco", "Courier New", monospace;
+	font-size: 12.5px;
+	line-height: 1.55;
+	color: #9e1b32;
+}
+
+.lock-error.is-visible {
+	display: block;
+}
+
+.lock-btn {
+	width: 100%;
+	margin-top: 6px;
+	padding: 12px 16px;
+	border: none;
+	border-radius: 10px;
+	background: #e0243d;
+	color: #fff;
+	font-family: "Georgia", "Times New Roman", serif;
+	font-size: 16px;
+	cursor: pointer;
+	box-shadow: 0 6px 18px rgba(224, 36, 61, 0.25);
+	transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.lock-btn:hover {
+	background: #c81d34;
+}
+
+.lock-btn:active {
+	transform: scale(0.98);
+}
+
+@keyframes gentleBeat {
+	0%, 100% { transform: scale(1); }
+	15% { transform: scale(1.12); }
+	30% { transform: scale(1); }
+	45% { transform: scale(1.08); }
+	60% { transform: scale(1); }
+}
+
+@keyframes cardShake {
+	0%, 100% { transform: translateX(0); }
+	20% { transform: translateX(-8px); }
+	40% { transform: translateX(8px); }
+	60% { transform: translateX(-5px); }
+	80% { transform: translateX(5px); }
+}
+
 #content {
 	max-width: 1180px;
 	margin: 0 auto;
