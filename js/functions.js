@@ -87,12 +87,40 @@ function startHeartAnimation() {
 	$.fn.typewriter = function () {
 		this.each(function () {
 			var $ele = $(this), str = $ele.html(), progress = 0;
-			// Lock full letter height upfront so the floral heart never jumps down on mobile while typing
-			var fullHeight = $ele.height();
-			if (fullHeight > 0) {
-				$ele.css("min-height", fullHeight + "px");
-			}
 			$ele.html("");
+
+			var $wrap = $ele.parent(".code-glide-wrap");
+			if (!$wrap.length) {
+				$ele.wrap('<div class="code-glide-wrap"></div>');
+				$wrap = $ele.parent(".code-glide-wrap");
+			}
+
+			var currentH = 28;
+			var typingDone = false;
+			$wrap.css({ overflow: "hidden", height: currentH + "px" });
+
+			function glideHeight() {
+				var targetH = $ele.outerHeight(true) || 28;
+				var diff = targetH - currentH;
+				if (Math.abs(diff) > 0.35) {
+					currentH += diff * 0.085;
+					$wrap.css("height", currentH.toFixed(1) + "px");
+				} else if (typingDone) {
+					$wrap.css({ height: "auto", overflow: "visible" });
+					return;
+				}
+				if (typeof requestAnimationFrame === "function") {
+					requestAnimationFrame(glideHeight);
+				} else {
+					setTimeout(glideHeight, 16);
+				}
+			}
+			if (typeof requestAnimationFrame === "function") {
+				requestAnimationFrame(glideHeight);
+			} else {
+				setTimeout(glideHeight, 16);
+			}
+
 			var timer = setInterval(function () {
 				var current = str.substr(progress, 1);
 				if (current === "<") {
@@ -106,6 +134,7 @@ function startHeartAnimation() {
 				}
 				if (progress >= str.length) {
 					$ele.html(str);
+					typingDone = true;
 					clearInterval(timer);
 				} else {
 					$ele.html(str.substring(0, progress) + (progress & 1 ? "_" : ""));
