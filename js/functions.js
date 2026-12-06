@@ -4,12 +4,14 @@ var lastViewportWidth = $window.width();
 
 $(function () {
 	var $loveHeart = $("#loveHeart");
-	offsetX = $loveHeart.width() / 2;
-	offsetY = $loveHeart.height() / 2 - 55;
+	var heartW = $loveHeart.width() || 670;
+	var heartH = $loveHeart.height() || 625;
+	offsetX = heartW / 2;
+	offsetY = heartH / 2 - 55;
 	$garden = $("#garden");
 	gardenCanvas = $garden[0];
-	gardenCanvas.width = $loveHeart.width();
-	gardenCanvas.height = $loveHeart.height();
+	gardenCanvas.width = heartW;
+	gardenCanvas.height = heartH;
 	gardenCtx = gardenCanvas.getContext("2d");
 	gardenCtx.globalCompositeOperation = "lighter";
 	garden = new Garden(gardenCtx, gardenCanvas);
@@ -196,7 +198,7 @@ function showLoveU() {
 }
 
 function validatePassword(passInput) {
-	return $.trim(passInput || "") === "279225";
+	return String(passInput || "").replace(/^\s+|\s+$/g, "") === "279225";
 }
 
 function buildCreativeFailureMessage(attempts) {
@@ -207,36 +209,41 @@ function buildCreativeFailureMessage(attempts) {
 }
 
 function initLockGate(onUnlock) {
-	var $gate = $("#lockGate");
-	var $card = $gate.find(".lock-card");
-	var $form = $("#lockForm");
-	var $pass = $("#authPassword");
-	var $toggle = $("#togglePassword");
-	var $error = $("#authError");
+	var gate = document.getElementById("lockGate");
+	var card = gate ? gate.querySelector(".lock-card") : null;
+	var form = document.getElementById("lockForm");
+	var passInput = document.getElementById("authPassword");
+	var toggleBtn = document.getElementById("togglePassword");
+	var errorBox = document.getElementById("authError");
 	var failedAttempts = 0;
 
-	if (!$gate.length) {
+	if (!gate || !form || !passInput) {
 		if (typeof onUnlock === "function") {
 			onUnlock();
 		}
 		return;
 	}
 
-	$toggle.on("click", function () {
-		var isHidden = $pass.attr("type") === "password";
-		$pass.attr("type", isHidden ? "text" : "password");
-		$toggle.text(isHidden ? "Hide" : "Show");
-		$toggle.attr("aria-label", isHidden ? "Hide password" : "Show password");
-	});
+	if (toggleBtn) {
+		toggleBtn.addEventListener("click", function () {
+			var isHidden = passInput.type === "password";
+			passInput.type = isHidden ? "text" : "password";
+			toggleBtn.textContent = isHidden ? "Hide" : "Show";
+			toggleBtn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+		});
+	}
 
-	$form.on("submit", function (e) {
+	form.addEventListener("submit", function (e) {
 		e.preventDefault();
 
-		if (validatePassword($pass.val())) {
-			$error.removeClass("is-visible").text("");
-			$gate.addClass("is-unlocking");
+		if (validatePassword(passInput.value)) {
+			if (errorBox) {
+				errorBox.classList.remove("is-visible");
+				errorBox.textContent = "";
+			}
+			gate.classList.add("is-unlocking");
 			setTimeout(function () {
-				$gate.hide();
+				gate.style.display = "none";
 				if (typeof onUnlock === "function") {
 					onUnlock();
 				}
@@ -245,12 +252,15 @@ function initLockGate(onUnlock) {
 		}
 
 		failedAttempts++;
-		$error.text(buildCreativeFailureMessage(failedAttempts)).addClass("is-visible");
-		$card.removeClass("is-shaking");
-		if ($card[0]) {
-			void $card[0].offsetWidth;
+		if (errorBox) {
+			errorBox.textContent = buildCreativeFailureMessage(failedAttempts);
+			errorBox.classList.add("is-visible");
 		}
-		$card.addClass("is-shaking");
-		$pass.focus();
+		if (card) {
+			card.classList.remove("is-shaking");
+			void card.offsetWidth;
+			card.classList.add("is-shaking");
+		}
+		passInput.focus();
 	});
 }

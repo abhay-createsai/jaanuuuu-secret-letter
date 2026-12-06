@@ -255,6 +255,12 @@ if (!document.createElement("canvas").getContext) {
 		}
 		experienceStarted = true;
 		$("#mainDiv").removeClass("is-locked");
+		if (gardenCanvas) {
+			gardenCanvas.width = 670;
+			gardenCanvas.height = 625;
+			offsetX = 670 / 2;
+			offsetY = 625 / 2 - 55;
+		}
 		lastViewportWidth = $window.width();
 		scaleLoveHeart();
 
